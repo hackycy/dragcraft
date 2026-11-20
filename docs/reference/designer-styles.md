@@ -20,3 +20,18 @@ import { createI18n, useI18n } from '@dragcraft/designer'
 | `createI18n()`、`useI18n()` | 创建和读取工作台消息上下文。 |
 
 主题只控制工作台，不负责画布内业务物料。常规品牌定制优先覆盖 token；只有 token 无法表达时才使用公开 data hook。不要依赖私有 `.dc-*` selector、`!important` 或零 specificity 技巧。
+
+## 自定义属性面板的分组标记
+
+Standard 主题在属性面板的分组标题前显示一条圆角竖条，颜色跟随 `--dc-color-accent`。可以在 `standard.css` 之后加载宿主样式，单独调整标记的颜色、尺寸和圆角。
+
+```css
+[data-dc-component="property-panel"] [data-dc-component="form-section"] > [data-dc-part="header"] > [data-dc-part="title"]::before {
+  background-color: #0f766e;
+  inline-size: 4px;
+  block-size: 14px;
+  border-radius: 2px;
+}
+```
+
+在同一规则中设置 `display: none` 可以隐藏竖条和它占用的间距。只加载 `structure.css` 时，宿主可通过同一个选择器自行绘制标记。
